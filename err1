@@ -17,3 +17,34 @@ echo "Return code: $?"
 
 ls -laZ "$DB"
 ===
+[root@repo ~]# DB=/var/lib/repoinfra-rpmdb/20260724-224522-6573
+
+rm -rf /var/lib/repoinfra-rpmdb
+install -d -o root -g root -m 700 "$DB"
+
+semanage fcontext -a -t rpm_var_lib_t \
+  '/var/lib/repoinfra-rpmdb(/.*)?' 2>/dev/null || \
+semanage fcontext -m -t rpm_var_lib_t \
+  '/var/lib/repoinfra-rpmdb(/.*)?'
+
+restorecon -RFv /var/lib/repoinfra-rpmdb
+
+ls -ldZ /var/lib/repoinfra-rpmdb "$DB"
+
+rpmdb --initdb --dbpath "$DB"
+echo "Return code: $?"
+
+ls -laZ "$DB"
+Relabeled /var/lib/repoinfra-rpmdb from unconfined_u:object_r:var_lib_t:s0 to system_u:object_r:rpm_var_lib_t:s0
+Relabeled /var/lib/repoinfra-rpmdb/20260724-224522-6573 from unconfined_u:object_r:var_lib_t:s0 to system_u:object_r:rpm_var_lib_t:s0
+drwxr-xr-x. 3 root root system_u:object_r:rpm_var_lib_t:s0 34 Jul 25 00:06 /var/lib/repoinfra-rpmdb
+drwx------. 2 root root system_u:object_r:rpm_var_lib_t:s0  6 Jul 25 00:06 /var/lib/repoinfra-rpmdb/20260724-224522-6573
+Return code: 0
+total 240
+drwx------. 2 root root system_u:object_r:rpm_var_lib_t:s0         91 Jul 25 00:06 .
+drwxr-xr-x. 3 root root system_u:object_r:rpm_var_lib_t:s0         34 Jul 25 00:06 ..
+-rw-r--r--. 1 root root unconfined_u:object_r:rpm_var_lib_t:s0 212992 Jul 25 00:06 rpmdb.sqlite
+-rw-r--r--. 1 root root unconfined_u:object_r:rpm_var_lib_t:s0  32768 Jul 25 00:06 rpmdb.sqlite-shm
+-rw-r--r--. 1 root root unconfined_u:object_r:rpm_var_lib_t:s0      0 Jul 25 00:06 rpmdb.sqlite-wal
+-rw-r--r--. 1 root root unconfined_u:object_r:rpm_var_lib_t:s0      0 Jul 25 00:06 .rpm.lock
+[root@repo ~]#
