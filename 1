@@ -1,0 +1,71 @@
+mkdir -p /root/repoinfra-fix-bin
+
+cat > /root/repoinfra-fix-bin/rpmdb-redirect <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+
+tool="$(basename "$0")"
+real="/usr/bin/$tool"
+
+if [[ ! -x "$real" ]]; then
+    echo "ERROR: real command not found: $real" >&2
+    exit 127
+fi
+
+args=("$@")
+
+redirect_dbpath() {
+    local old="$1"
+    local run_id new parent
+
+    if [[ "$old" == /var/tmp/repoinfra-mailcow-repo-rebuild/*/rpmdb ]]; then
+        run_id="$(basename "$(dirname "$old")")"
+        new="/var/lib/repoinfra-rpmdb/$run_id"
+        parent="$(dirname "$old")"
+
+        install -d -o root -g root -m 755 /var/lib/repoinfra-rpmdb
+        install -d -o root -g root -m 700 "$new"
+        restorecon -RF /var/lib/repoinfra-rpmdb >/dev/null 2>&1 || true
+
+        install -d -o root -g root -m 755 "$parent"
+        rm -rf -- "$old"
+        ln -s "$new" "$old"
+
+        echo "RepoInfra RPMDB redirect: $old -> $new" >&2
+        printf '%s\n' "$new"
+    else
+        printf '%s\n' "$old"
+    fi
+}
+
+i=0
+while (( i < ${#args[@]} )); do
+    case "${args[$i]}" in
+        --dbpath)
+            if (( i + 1 >= ${#args[@]} )); then
+                echo "ERROR: --dbpath has no argument" >&2
+                exit 2
+            fi
+
+            args[$((i + 1))]="$(redirect_dbpath "${args[$((i + 1))]}")"
+            i=$((i + 1))
+            ;;
+
+        --dbpath=*)
+            old="${args[$i]#--dbpath=}"
+            new="$(redirect_dbpath "$old")"
+            args[$i]="--dbpath=$new"
+            ;;
+    esac
+
+    i=$((i + 1))
+done
+
+exec "$real" "${args[@]}"
+EOF
+
+chmod 755 /root/repoinfra-fix-bin/rpmdb-redirect
+
+ln -sf rpmdb-redirect /root/repoinfra-fix-bin/rpmdb
+ln -sf rpmdb-redirect /root/repoinfra-fix-bin/rpm
+ln -sf rpmdb-redirect /root/repoinfra-fix-bin/rpmkeys
