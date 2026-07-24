@@ -1,0 +1,21 @@
+LATEST="$(find /var/log/repoinfra/mailcow-repo-rebuild \
+  -mindepth 1 -maxdepth 1 -type d \
+  -printf '%T@ %p\n' 2>/dev/null |
+  sort -nr | head -1 | cut -d' ' -f2-)"
+
+echo "Latest run: $LATEST"
+tail -n 40 "$LATEST/detail.log"
+
+  ===
+
+  ps -eo pid,ppid,etime,stat,%cpu,%mem,cmd |
+grep -E '[b]uild-and-verify|[r]un.sh|[d]nf|[c]url|[r]epoquery'
+
+  ==
+  curl -4 -L \
+  --connect-timeout 10 \
+  --max-time 30 \
+  -o /dev/null \
+  -w 'HTTP=%{http_code} connect=%{time_connect}s total=%{time_total}s speed=%{speed_download}\n' \
+  https://dl.rockylinux.org/pub/rocky/9/BaseOS/x86_64/os/repodata/repomd.xml
+
