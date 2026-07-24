@@ -1,0 +1,400 @@
+
+============================================================
+ RepoInfra Mailcow Repository Rebuild v1.2.0
+ Purpose : repair and build a complete Mailcow prerequisite RPM repo
+ Method  : exact Git alignment + isolated Rocky sources + full closure
+ Source  : Rocky release selection '9'
+ Run ID  : 20260724-224522-6573
+ Log     : /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/detail.log
+============================================================
+
+========== 1) Platform, lock, disk, and source preflight ==========
+[2026-07-24 22:45:22] PASS  Supported builder detected: rocky 9.8 (x86_64)
+[2026-07-24 22:45:22] INFO  SELinux mode: Enforcing
+[2026-07-24 22:45:22] INFO  staging filesystem free space: 58955 MiB (minimum 2048 MiB)
+[2026-07-24 22:45:22] PASS  staging filesystem has sufficient free space
+[2026-07-24 22:45:22] INFO  repository filesystem free space: 58955 MiB (minimum 2048 MiB)
+[2026-07-24 22:45:22] PASS  repository filesystem has sufficient free space
+[2026-07-24 22:45:22] STEP  Testing isolated Rocky BaseOS, AppStream, and CRB source: https://dl.rockylinux.org/pub/rocky/9
+[2026-07-24 22:46:46] PASS  Selected and refreshed Rocky source: https://dl.rockylinux.org/pub/rocky/9
+[2026-07-24 22:46:47] STEP  Installing missing Repo VM build tools: createrepo_c httpd
+RepoInfra Rocky BaseOS source                   1.2 kB/s | 4.3 kB     00:03    
+RepoInfra Rocky AppStream source                1.3 kB/s | 4.7 kB     00:03    
+RepoInfra Rocky CRB source                      1.0 kB/s | 4.7 kB     00:04    
+Dependencies resolved.
+================================================================================
+ Package            Arch    Version            Repository                  Size
+================================================================================
+Installing:
+ createrepo_c       x86_64  0.20.1-4.el9       repoinfra-rocky-appstream   71 k
+ httpd              x86_64  2.4.62-13.el9_8.5  repoinfra-rocky-appstream   46 k
+Installing dependencies:
+ apr                x86_64  1.7.0-12.el9_3     repoinfra-rocky-appstream  122 k
+ apr-util           x86_64  1.6.1-23.el9       repoinfra-rocky-appstream   94 k
+ apr-util-bdb       x86_64  1.6.1-23.el9       repoinfra-rocky-appstream   12 k
+ createrepo_c-libs  x86_64  0.20.1-4.el9       repoinfra-rocky-appstream   98 k
+ httpd-core         x86_64  2.4.62-13.el9_8.5  repoinfra-rocky-appstream  1.4 M
+ httpd-filesystem   noarch  2.4.62-13.el9_8.5  repoinfra-rocky-appstream   13 k
+ httpd-tools        x86_64  2.4.62-13.el9_8.5  repoinfra-rocky-appstream   80 k
+ rocky-logos-httpd  noarch  90.17-1.el9        repoinfra-rocky-appstream   24 k
+
+Transaction Summary
+================================================================================
+Install  10 Packages
+
+Total download size: 1.9 M
+Installed size: 5.9 M
+Downloading Packages:
+(1/10): apr-util-bdb-1.6.1-23.el9.x86_64.rpm    2.3 kB/s |  12 kB     00:05    
+(2/10): apr-util-1.6.1-23.el9.x86_64.rpm         17 kB/s |  94 kB     00:05    
+(3/10): apr-1.7.0-12.el9_3.x86_64.rpm            22 kB/s | 122 kB     00:05    
+(4/10): httpd-2.4.62-13.el9_8.5.x86_64.rpm       44 kB/s |  46 kB     00:01    
+(5/10): createrepo_c-0.20.1-4.el9.x86_64.rpm     39 kB/s |  71 kB     00:01    
+(6/10): createrepo_c-libs-0.20.1-4.el9.x86_64.r  63 kB/s |  98 kB     00:01    
+(7/10): httpd-filesystem-2.4.62-13.el9_8.5.noar  26 kB/s |  13 kB     00:00    
+(8/10): rocky-logos-httpd-90.17-1.el9.noarch.rp  36 kB/s |  24 kB     00:00    
+(9/10): httpd-tools-2.4.62-13.el9_8.5.x86_64.rp  55 kB/s |  80 kB     00:01    
+(10/10): httpd-core-2.4.62-13.el9_8.5.x86_64.rp 178 kB/s | 1.4 MB     00:07    
+--------------------------------------------------------------------------------
+Total                                           136 kB/s | 1.9 MB     00:14     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : apr-1.7.0-12.el9_3.x86_64                             1/10 
+  Installing       : apr-util-bdb-1.6.1-23.el9.x86_64                      2/10 
+  Installing       : apr-util-1.6.1-23.el9.x86_64                          3/10 
+  Installing       : httpd-tools-2.4.62-13.el9_8.5.x86_64                  4/10 
+  Installing       : rocky-logos-httpd-90.17-1.el9.noarch                  5/10 
+  Running scriptlet: httpd-filesystem-2.4.62-13.el9_8.5.noarch             6/10 
+  Installing       : httpd-filesystem-2.4.62-13.el9_8.5.noarch             6/10 
+  Installing       : httpd-core-2.4.62-13.el9_8.5.x86_64                   7/10 
+  Installing       : createrepo_c-libs-0.20.1-4.el9.x86_64                 8/10 
+  Installing       : createrepo_c-0.20.1-4.el9.x86_64                      9/10 
+  Installing       : httpd-2.4.62-13.el9_8.5.x86_64                       10/10 
+  Running scriptlet: httpd-2.4.62-13.el9_8.5.x86_64                       10/10 
+  Verifying        : apr-1.7.0-12.el9_3.x86_64                             1/10 
+  Verifying        : apr-util-1.6.1-23.el9.x86_64                          2/10 
+  Verifying        : apr-util-bdb-1.6.1-23.el9.x86_64                      3/10 
+  Verifying        : createrepo_c-0.20.1-4.el9.x86_64                      4/10 
+  Verifying        : createrepo_c-libs-0.20.1-4.el9.x86_64                 5/10 
+  Verifying        : httpd-2.4.62-13.el9_8.5.x86_64                        6/10 
+  Verifying        : httpd-core-2.4.62-13.el9_8.5.x86_64                   7/10 
+  Verifying        : httpd-filesystem-2.4.62-13.el9_8.5.noarch             8/10 
+  Verifying        : httpd-tools-2.4.62-13.el9_8.5.x86_64                  9/10 
+  Verifying        : rocky-logos-httpd-90.17-1.el9.noarch                 10/10 
+
+Installed:
+  apr-1.7.0-12.el9_3.x86_64                                                     
+  apr-util-1.6.1-23.el9.x86_64                                                  
+  apr-util-bdb-1.6.1-23.el9.x86_64                                              
+  createrepo_c-0.20.1-4.el9.x86_64                                              
+  createrepo_c-libs-0.20.1-4.el9.x86_64                                         
+  httpd-2.4.62-13.el9_8.5.x86_64                                                
+  httpd-core-2.4.62-13.el9_8.5.x86_64                                           
+  httpd-filesystem-2.4.62-13.el9_8.5.noarch                                     
+  httpd-tools-2.4.62-13.el9_8.5.x86_64                                          
+  rocky-logos-httpd-90.17-1.el9.noarch                                          
+
+Complete!
+[2026-07-24 22:47:16] PASS  Missing build tools installed
+[2026-07-24 22:47:16] INFO  Mailcow-required packages (8): git openssl curl gawk coreutils grep jq ca-certificates
+[2026-07-24 22:47:16] INFO  RepoInfra support packages (6): patch net-tools tar gzip unzip dnf-plugins-core
+[2026-07-24 22:47:16] PASS  Loaded 14 unique top-level package specifications
+[2026-07-24 22:47:16] PASS  1) Platform, lock, disk, and source preflight completed in 114 seconds
+
+========== 2) Exact Git alignment and source package plan ==========
+[2026-07-24 22:47:28] PASS  No local Git RPM found; selected source Git version: 2.52.0-1.el9
+[2026-07-24 22:47:43] INFO  Source match: git-2.52.0-1.el9.x86_64 (repoinfra-rocky-appstream)
+[2026-07-24 22:47:57] INFO  Source match: git-core-2.52.0-1.el9.x86_64 (repoinfra-rocky-appstream)
+[2026-07-24 22:48:09] INFO  Source match: git-core-doc-2.52.0-1.el9.noarch (repoinfra-rocky-appstream)
+[2026-07-24 22:48:23] INFO  Source match: perl-Git-2.52.0-1.el9.noarch (repoinfra-rocky-appstream)
+[2026-07-24 22:48:23] PASS  The source contains an exact, coherent Git component set for 2.52.0-1.el9
+ca-certificates	0:2025.2.80_v9.0.305-91.el9	noarch	repoinfra-rocky-baseos
+coreutils	0:8.32-41.el9_8	x86_64	repoinfra-rocky-baseos
+curl	0:7.76.1-40.el9	x86_64	repoinfra-rocky-baseos
+dnf-plugins-core	0:4.3.0-26.el9	noarch	repoinfra-rocky-baseos
+gawk	0:5.1.0-6.el9	x86_64	repoinfra-rocky-baseos
+grep	0:3.6-5.el9	x86_64	repoinfra-rocky-baseos
+gzip	0:1.12-1.el9	x86_64	repoinfra-rocky-baseos
+jq	0:1.6-19.el9_8.2	x86_64	repoinfra-rocky-baseos
+net-tools	0:2.0-0.64.20160912git.el9	x86_64	repoinfra-rocky-baseos
+openssl	1:3.5.5-5.el9_8	x86_64	repoinfra-rocky-baseos
+patch	0:2.7.6-16.el9	x86_64	repoinfra-rocky-appstream
+tar	2:1.34-11.el9	x86_64	repoinfra-rocky-baseos
+unzip	0:6.0-60.el9_8	x86_64	repoinfra-rocky-baseos
+[2026-07-24 22:52:00] PASS  Every non-Git top-level prerequisite is available from the selected source
+[2026-07-24 22:52:00] PASS  2) Exact Git alignment and source package plan completed in 284 seconds
+
+========== 3) Full dependency-closure download ==========
+[2026-07-24 22:52:00] STEP  Downloading full hard-dependency closure into /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpms
+[2026-07-24 22:52:00] INFO  DNF progress below may be quiet while it calculates the dependency transaction
+RepoInfra Rocky BaseOS source                   942  B/s | 4.3 kB     00:04    
+RepoInfra Rocky AppStream source                693  B/s | 4.7 kB     00:06    
+RepoInfra Rocky CRB source                      1.2 kB/s | 4.7 kB     00:03    
+(1/238): libselinux-3.6-3.el9.x86_64.rpm         17 kB/s |  85 kB     00:05    
+(2/238): libsemanage-3.6-5.el9_6.x86_64.rpm      21 kB/s | 117 kB     00:05    
+(3/238): libsigsegv-2.13-4.el9.x86_64.rpm        13 kB/s |  26 kB     00:02    
+(4/238): libsmartcols-2.37.4-25.el9.x86_64.rpm   12 kB/s |  61 kB     00:05    
+(5/238): glibc-minimal-langpack-2.34-274.el9_8.  10 kB/s |  27 kB     00:02    
+(6/238): libsepol-3.6-3.el9.x86_64.rpm           18 kB/s | 329 kB     00:17    
+(7/238): libssh-0.10.4-18.el9.x86_64.rpm        6.9 kB/s | 214 kB     00:31    
+(8/238): libsolv-0.7.24-6.el9_8.x86_64.rpm      8.9 kB/s | 402 kB     00:45    
+(9/238): gmp-6.2.0-13.el9.x86_64.rpm            8.0 kB/s | 314 kB     00:39    
+(10/238): libssh-config-0.10.4-18.el9.noarch.rp 3.3 kB/s | 8.2 kB     00:02    
+(11/238): patch-2.7.6-16.el9.x86_64.rpm         7.2 kB/s | 127 kB     00:17    
+(12/238): acl-2.4.0-1.el9_8.x86_64.rpm           40 kB/s |  74 kB     00:01    
+(13/238): gpgme-1.15.1-6.el9.x86_64.rpm         103 kB/s | 206 kB     00:02    
+(14/238): alternatives-1.24-2.el9.x86_64.rpm     47 kB/s |  38 kB     00:00    
+(15/238): gnutls-3.8.10-4.el9_8.x86_64.rpm       81 kB/s | 1.4 MB     00:17    
+(16/238): gnupg2-2.3.3-5.el9_7.x86_64.rpm       128 kB/s | 2.5 MB     00:19    
+(17/238): grep-3.6-5.el9.x86_64.rpm             215 kB/s | 257 kB     00:01    
+(18/238): attr-2.5.1-3.el9.x86_64.rpm           202 kB/s |  58 kB     00:00    
+(19/238): audit-libs-3.1.5-8.el9.x86_64.rpm     177 kB/s | 121 kB     00:00    
+(20/238): groff-base-1.22.4-10.el9.0.1.x86_64.r 514 kB/s | 1.1 MB     00:02    
+(21/238): gzip-1.12-1.el9.x86_64.rpm            136 kB/s | 157 kB     00:01    
+(22/238): systemd-252-67.el9_8.4.rocky.0.1.x86_ 1.6 MB/s | 4.0 MB     00:02    
+(23/238): basesystem-11-13.el9.0.1.noarch.rpm    16 kB/s | 6.4 kB     00:00    
+(24/238): libstdc++-11.5.0-14.el9.x86_64.rpm    220 kB/s | 739 kB     00:03    
+(25/238): libtasn1-4.16.0-10.el9_8.x86_64.rpm   246 kB/s |  73 kB     00:00    
+(26/238): systemd-libs-252-67.el9_8.4.rocky.0.1 1.0 MB/s | 654 kB     00:00    
+(27/238): ima-evm-utils-1.6.2-2.el9.rocky.0.2.x 116 kB/s |  71 kB     00:00    
+(28/238): python-unversioned-command-3.9.25-7.e  37 kB/s | 9.6 kB     00:00    
+(29/238): libtool-ltdl-2.4.6-46.el9.x86_64.rpm   94 kB/s |  35 kB     00:00    
+(30/238): bash-5.1.8-9.el9.x86_64.rpm           1.0 MB/s | 1.7 MB     00:01    
+(31/238): info-6.7-15.el9.x86_64.rpm            277 kB/s | 224 kB     00:00    
+(32/238): bzip2-libs-1.0.8-11.el9.x86_64.rpm    147 kB/s |  39 kB     00:00    
+(33/238): systemd-pam-252-67.el9_8.4.rocky.0.1. 378 kB/s | 258 kB     00:00    
+(34/238): systemd-rpm-macros-252-67.el9_8.4.roc  80 kB/s |  46 kB     00:00    
+(35/238): ca-certificates-2025.2.80_v9.0.305-91 875 kB/s | 948 kB     00:01    
+(36/238): libunistring-0.9.10-15.el9.x86_64.rpm 766 kB/s | 495 kB     00:00    
+(37/238): tar-1.34-11.el9.x86_64.rpm            1.7 MB/s | 877 kB     00:00    
+(38/238): libuuid-2.37.4-25.el9.x86_64.rpm      101 kB/s |  26 kB     00:00    
+(39/238): libutempter-1.2.1-6.el9.x86_64.rpm     74 kB/s |  26 kB     00:00    
+(40/238): libverto-0.3.2-3.el9.x86_64.rpm        79 kB/s |  21 kB     00:00    
+(41/238): tpm2-tss-3.2.3-1.el9.x86_64.rpm       1.5 MB/s | 594 kB     00:00    
+(42/238): coreutils-8.32-41.el9_8.x86_64.rpm    1.9 MB/s | 1.1 MB     00:00    
+(43/238): coreutils-common-8.32-41.el9_8.x86_64 2.3 MB/s | 2.0 MB     00:00    
+(44/238): cracklib-2.9.6-28.el9.x86_64.rpm      291 kB/s |  80 kB     00:00    
+(45/238): tzdata-2026b-1.el9_8.noarch.rpm       601 kB/s | 497 kB     00:00    
+(46/238): libxcrypt-4.4.18-3.el9.x86_64.rpm     107 kB/s | 115 kB     00:01    
+(47/238): libxml2-2.9.13-14.el9_8.2.x86_64.rpm  1.6 MB/s | 746 kB     00:00    
+(48/238): unzip-6.0-60.el9_8.x86_64.rpm         268 kB/s | 180 kB     00:00    
+(49/238): crypto-policies-20260224-1.gitea0f072  38 kB/s |  56 kB     00:01    
+(50/238): libyaml-0.2.5-7.el9.x86_64.rpm         39 kB/s |  60 kB     00:01    
+(51/238): libzstd-1.5.5-1.el9.x86_64.rpm        985 kB/s | 294 kB     00:00    
+(52/238): cracklib-dicts-2.9.6-28.el9.x86_64.rp 1.4 MB/s | 3.6 MB     00:02    
+(53/238): util-linux-core-2.37.4-25.el9.x86_64. 652 kB/s | 431 kB     00:00    
+(54/238): curl-7.76.1-40.el9.x86_64.rpm         681 kB/s | 292 kB     00:00    
+(55/238): util-linux-2.37.4-25.el9.x86_64.rpm   1.6 MB/s | 2.2 MB     00:01    
+(56/238): cyrus-sasl-lib-2.1.27-22.el9_7.x86_64 1.4 MB/s | 762 kB     00:00    
+(57/238): dbus-1.12.20-8.el9.x86_64.rpm          28 kB/s | 6.8 kB     00:00    
+(58/238): jq-1.6-19.el9_8.2.x86_64.rpm          276 kB/s | 187 kB     00:00    
+(59/238): dbus-broker-28-8.el9.x86_64.rpm       582 kB/s | 169 kB     00:00    
+(60/238): dbus-common-1.12.20-8.el9.noarch.rpm   56 kB/s |  14 kB     00:00    
+(61/238): dbus-libs-1.12.20-8.el9.x86_64.rpm    487 kB/s | 151 kB     00:00    
+(62/238): lua-libs-5.4.4-4.el9.x86_64.rpm       412 kB/s | 129 kB     00:00    
+(63/238): lz4-libs-1.9.3-5.el9.x86_64.rpm       226 kB/s |  67 kB     00:00    
+(64/238): xz-libs-5.2.5-8.el9_0.x86_64.rpm      308 kB/s |  92 kB     00:00    
+(65/238): json-c-0.14-11.el9.x86_64.rpm          53 kB/s |  42 kB     00:00    
+(66/238): dnf-data-4.14.0-34.el9_8.rocky.0.1.no 146 kB/s |  36 kB     00:00    
+(67/238): zlib-1.2.11-40.el9.x86_64.rpm         153 kB/s |  90 kB     00:00    
+(68/238): dnf-plugins-core-4.3.0-26.el9.noarch. 131 kB/s |  35 kB     00:00    
+(69/238): mpfr-4.1.0-10.el9.x86_64.rpm          477 kB/s | 324 kB     00:00    
+(70/238): ncurses-base-6.2-12.20210508.el9.noar 238 kB/s |  60 kB     00:00    
+(71/238): ncurses-libs-6.2-12.20210508.el9.x86_ 581 kB/s | 322 kB     00:00    
+(72/238): ncurses-6.2-12.20210508.el9.x86_64.rp 454 kB/s | 399 kB     00:00    
+(73/238): net-tools-2.0-0.64.20160912git.el9.x8 285 kB/s | 294 kB     00:01    
+(74/238): perl-AutoLoader-5.74-483.el9.noarch.r  29 kB/s |  20 kB     00:00    
+(75/238): perl-B-1.80-483.el9.x86_64.rpm        627 kB/s | 178 kB     00:00    
+(76/238): nettle-3.10.1-1.el9.x86_64.rpm        399 kB/s | 562 kB     00:01    
+(77/238): npth-1.6-8.el9.x86_64.rpm              47 kB/s |  24 kB     00:00    
+(78/238): ed-1.14.2-12.el9.x86_64.rpm           142 kB/s |  74 kB     00:00    
+(79/238): git-2.52.0-1.el9.x86_64.rpm           148 kB/s |  39 kB     00:00    
+(80/238): elfutils-default-yama-scope-0.194-1.e 7.2 kB/s | 9.0 kB     00:01    
+(81/238): elfutils-libelf-0.194-1.el9.rocky.0.1 238 kB/s | 201 kB     00:00    
+(82/238): git-core-doc-2.52.0-1.el9.noarch.rpm  1.3 MB/s | 2.8 MB     00:02    
+(83/238): elfutils-libs-0.194-1.el9.rocky.0.1.x 772 kB/s | 268 kB     00:00    
+(84/238): oniguruma-6.9.6-1.el9.6.x86_64.rpm    759 kB/s | 217 kB     00:00    
+(85/238): libxcrypt-compat-4.4.18-3.el9.x86_64. 165 kB/s |  88 kB     00:00    
+(86/238): perl-Carp-1.50-460.el9.0.1.noarch.rpm  66 kB/s |  29 kB     00:00    
+(87/238): perl-Class-Struct-0.66-483.el9.noarch  86 kB/s |  21 kB     00:00    
+(88/238): expat-2.5.0-6.el9_8.1.x86_64.rpm      442 kB/s | 117 kB     00:00    
+(89/238): git-core-2.52.0-1.el9.x86_64.rpm      1.3 MB/s | 5.0 MB     00:03    
+(90/238): file-libs-5.39-17.el9.x86_64.rpm      692 kB/s | 587 kB     00:00    
+(91/238): rpm-plugin-systemd-inhibit-4.16.1.3-4  61 kB/s |  15 kB     00:00    
+(92/238): findutils-4.8.0-7.el9.x86_64.rpm      588 kB/s | 536 kB     00:00    
+(93/238): filesystem-3.16-5.el9.x86_64.rpm      765 kB/s | 1.1 MB     00:01    
+(94/238): openldap-2.6.8-4.el9.0.1.x86_64.rpm   243 kB/s | 256 kB     00:01    
+(95/238): perl-Data-Dumper-2.174-462.el9.x86_64  72 kB/s |  55 kB     00:00    
+(96/238): openssh-9.9p1-7.el9_8.rocky.0.1.x86_6 1.0 MB/s | 421 kB     00:00    
+(97/238): gawk-5.1.0-6.el9.x86_64.rpm           845 kB/s | 996 kB     00:01    
+(98/238): gdbm-libs-1.23-1.el9.x86_64.rpm       120 kB/s |  55 kB     00:00    
+(99/238): openssl-3.5.5-5.el9_8.x86_64.rpm      3.6 MB/s | 1.4 MB     00:00    
+(100/238): openssh-clients-9.9p1-7.el9_8.rocky. 887 kB/s | 767 kB     00:00    
+(101/238): perl-Digest-1.19-4.el9.0.1.noarch.rp  47 kB/s |  25 kB     00:00    
+(102/238): openssl-fips-provider-3.5.5-5.el9_8. 2.5 MB/s | 813 kB     00:00    
+(103/238): perl-Digest-MD5-2.58-4.el9.x86_64.rp  35 kB/s |  36 kB     00:01    
+(104/238): perl-DynaLoader-1.47-483.el9.x86_64.  34 kB/s |  24 kB     00:00    
+(105/238): glib2-2.68.4-19.el9_8.2.x86_64.rpm   1.9 MB/s | 2.6 MB     00:01    
+(106/238): openssl-libs-3.5.5-5.el9_8.x86_64.rp 4.0 MB/s | 2.3 MB     00:00    
+(107/238): perl-Errno-1.30-483.el9.x86_64.rpm    33 kB/s |  14 kB     00:00    
+(108/238): glibc-2.34-274.el9_8.x86_64.rpm      1.5 MB/s | 2.0 MB     00:01    
+(109/238): perl-Error-0.17029-7.el9.0.1.noarch. 146 kB/s |  41 kB     00:00    
+(110/238): perl-Encode-3.08-462.el9.x86_64.rpm  1.0 MB/s | 1.7 MB     00:01    
+(111/238): glibc-common-2.34-274.el9_8.x86_64.r 809 kB/s | 299 kB     00:00    
+(112/238): perl-Exporter-5.74-461.el9.noarch.rp  87 kB/s |  31 kB     00:00    
+(113/238): p11-kit-trust-0.26.2-1.el9.x86_64.rp 555 kB/s | 155 kB     00:00    
+(114/238): pam-1.5.1-28.el9.x86_64.rpm          1.3 MB/s | 544 kB     00:00    
+(115/238): p11-kit-0.26.2-1.el9.x86_64.rpm      740 kB/s | 584 kB     00:00    
+(116/238): perl-Fcntl-1.13-483.el9.x86_64.rpm    54 kB/s |  19 kB     00:00    
+(117/238): pcre-8.44-4.el9.x86_64.rpm           464 kB/s | 196 kB     00:00    
+(118/238): perl-File-Basename-2.85-483.el9.noar  46 kB/s |  16 kB     00:00    
+(119/238): glibc-gconv-extra-2.34-274.el9_8.x86 1.3 MB/s | 1.5 MB     00:01    
+(120/238): perl-File-Path-2.18-4.el9.noarch.rpm 136 kB/s |  35 kB     00:00    
+(121/238): pcre2-10.40-6.el9.x86_64.rpm         286 kB/s | 233 kB     00:00    
+(122/238): pcre2-syntax-10.40-6.el9.noarch.rpm  145 kB/s | 140 kB     00:00    
+(123/238): perl-File-Temp-0.231.100-4.el9.noarc 115 kB/s |  59 kB     00:00    
+(124/238): perl-File-stat-1.09-483.el9.noarch.r  58 kB/s |  16 kB     00:00    
+(125/238): perl-FileHandle-2.03-483.el9.noarch.  55 kB/s |  14 kB     00:00    
+(126/238): keyutils-1.6.3-1.el9.x86_64.rpm      144 kB/s |  72 kB     00:00    
+(127/238): popt-1.18-8.el9.x86_64.rpm           106 kB/s |  59 kB     00:00    
+(128/238): perl-Git-2.52.0-1.el9.noarch.rpm      87 kB/s |  37 kB     00:00    
+(129/238): keyutils-libs-1.6.3-1.el9.x86_64.rpm 123 kB/s |  31 kB     00:00    
+(130/238): perl-Getopt-Std-1.12-483.el9.noarch.  42 kB/s |  14 kB     00:00    
+(131/238): kmod-libs-28-11.el9.x86_64.rpm       216 kB/s |  62 kB     00:00    
+(132/238): perl-Getopt-Long-2.52-4.el9.noarch.r  74 kB/s |  60 kB     00:00    
+(133/238): krb5-libs-1.21.1-10.el9_8.x86_64.rpm 1.5 MB/s | 754 kB     00:00    
+(134/238): perl-HTTP-Tiny-0.076-462.el9.noarch.  88 kB/s |  53 kB     00:00    
+(135/238): publicsuffix-list-dafsa-20210518-3.e 184 kB/s |  58 kB     00:00    
+(136/238): python3-3.9.25-7.el9_8.2.x86_64.rpm   98 kB/s |  26 kB     00:00    
+(137/238): perl-IO-1.43-483.el9.x86_64.rpm      178 kB/s |  85 kB     00:00    
+(138/238): python3-dbus-1.2.18-2.el9.0.1.x86_64 478 kB/s | 131 kB     00:00    
+(139/238): python3-dateutil-2.9.0.post0-1.el9_7 553 kB/s | 290 kB     00:00    
+(140/238): perl-IO-Socket-SSL-2.073-2.el9.noarc 558 kB/s | 214 kB     00:00    
+(141/238): perl-IO-Socket-IP-0.41-5.el9.noarch.  59 kB/s |  42 kB     00:00    
+(142/238): perl-IPC-Open3-1.21-483.el9.noarch.r  55 kB/s |  22 kB     00:00    
+(143/238): python3-dnf-plugins-core-4.3.0-26.el 811 kB/s | 245 kB     00:00    
+(144/238): python3-dnf-4.14.0-34.el9_8.rocky.0. 345 kB/s | 412 kB     00:01    
+(145/238): libacl-2.4.0-1.el9_8.x86_64.rpm       95 kB/s |  25 kB     00:00    
+(146/238): python3-gpg-1.15.1-6.el9.x86_64.rpm  844 kB/s | 261 kB     00:00    
+(147/238): less-590-6.el9.x86_64.rpm            255 kB/s | 160 kB     00:00    
+(148/238): python3-hawkey-0.69.0-18.el9.rocky.0 167 kB/s | 101 kB     00:00    
+(149/238): libarchive-3.5.3-9.el9_7.x86_64.rpm  931 kB/s | 387 kB     00:00    
+(150/238): libassuan-2.5.5-3.el9.x86_64.rpm     128 kB/s |  67 kB     00:00    
+(151/238): perl-MIME-Base64-3.16-4.el9.x86_64.r 114 kB/s |  30 kB     00:00    
+(152/238): libblkid-2.37.4-25.el9.x86_64.rpm    373 kB/s | 105 kB     00:00    
+(153/238): libattr-2.5.1-3.el9.x86_64.rpm        41 kB/s |  18 kB     00:00    
+(154/238): python3-libcomps-0.1.18-1.el9.x86_64  93 kB/s |  48 kB     00:00    
+(155/238): libbrotli-1.0.9-9.el9_7.x86_64.rpm   478 kB/s | 312 kB     00:00    
+(156/238): python3-libdnf-0.69.0-18.el9.rocky.0 756 kB/s | 771 kB     00:01    
+(157/238): libcap-2.48-10.el9_7.1.x86_64.rpm    101 kB/s |  66 kB     00:00    
+(158/238): libcap-ng-0.8.2-7.el9.x86_64.rpm      84 kB/s |  32 kB     00:00    
+(159/238): libcbor-0.7.0-5.el9.x86_64.rpm       190 kB/s |  56 kB     00:00    
+(160/238): libcom_err-1.46.5-8.el9.x86_64.rpm    65 kB/s |  25 kB     00:00    
+(161/238): perl-Mozilla-CA-20200520-6.el9.noarc  42 kB/s |  12 kB     00:00    
+(162/238): libcomps-0.1.18-1.el9.x86_64.rpm     147 kB/s |  77 kB     00:00    
+(163/238): python3-pip-wheel-21.3.1-2.el9_8.roc 1.1 MB/s | 1.1 MB     00:01    
+(164/238): perl-NDBM_File-1.15-483.el9.x86_64.r  23 kB/s |  21 kB     00:00    
+(165/238): libcurl-7.76.1-40.el9.x86_64.rpm     272 kB/s | 283 kB     00:01    
+(166/238): python3-libs-3.9.25-7.el9_8.2.x86_64 1.9 MB/s | 7.5 MB     00:04    
+(167/238): perl-Net-SSLeay-1.94-3.el9.x86_64.rp 362 kB/s | 391 kB     00:01    
+(168/238): libdb-5.3.28-57.el9_6.x86_64.rpm     1.5 MB/s | 736 kB     00:00    
+(169/238): python3-rpm-4.16.1.3-40.el9.x86_64.r 238 kB/s |  64 kB     00:00    
+(170/238): libeconf-0.4.1-7.el9_8.x86_64.rpm    110 kB/s |  26 kB     00:00    
+(171/238): perl-POSIX-1.94-483.el9.x86_64.rpm   183 kB/s |  95 kB     00:00    
+(172/238): libdnf-0.69.0-18.el9.rocky.0.1.x86_6 525 kB/s | 654 kB     00:01    
+(173/238): python3-six-1.15.0-9.el9.noarch.rpm   53 kB/s |  36 kB     00:00    
+(174/238): python3-setuptools-wheel-53.0.0-15.e 369 kB/s | 467 kB     00:01    
+(175/238): libedit-3.1-39.20210216cvs.el9.x86_6 158 kB/s | 103 kB     00:00    
+(176/238): perl-PathTools-3.78-461.el9.x86_64.r 104 kB/s |  85 kB     00:00    
+(177/238): libevent-2.1.12-8.el9_4.x86_64.rpm   863 kB/s | 262 kB     00:00    
+(178/238): perl-Pod-Escapes-1.07-460.el9.0.1.no  24 kB/s |  20 kB     00:00    
+(179/238): perl-Pod-Perldoc-3.28.01-461.el9.noa 171 kB/s |  83 kB     00:00    
+(180/238): libfdisk-2.37.4-25.el9.x86_64.rpm    266 kB/s | 152 kB     00:00    
+(181/238): libffi-3.4.2-8.el9.x86_64.rpm        145 kB/s |  37 kB     00:00    
+(182/238): python3-systemd-234-19.el9.x86_64.rp 159 kB/s |  82 kB     00:00    
+(183/238): libfido2-1.13.0-2.el9.x86_64.rpm     268 kB/s |  97 kB     00:00    
+(184/238): perl-Pod-Usage-2.01-4.el9.noarch.rpm  94 kB/s |  40 kB     00:00    
+(185/238): perl-Scalar-List-Utils-1.56-462.el9. 243 kB/s |  70 kB     00:00    
+(186/238): perl-Pod-Simple-3.42-4.el9.noarch.rp 267 kB/s | 215 kB     00:00    
+(187/238): perl-SelectSaver-1.02-483.el9.noarch  40 kB/s |  10 kB     00:00    
+(188/238): libgcc-11.5.0-14.el9.x86_64.rpm      328 kB/s |  85 kB     00:00    
+(189/238): perl-Socket-2.031-4.el9.x86_64.rpm    60 kB/s |  54 kB     00:00    
+(190/238): perl-Storable-3.21-460.el9.x86_64.rp 116 kB/s |  95 kB     00:00    
+(191/238): libgcrypt-1.10.0-11.el9.x86_64.rpm   527 kB/s | 507 kB     00:00    
+(192/238): libgomp-11.5.0-14.el9.x86_64.rpm     900 kB/s | 258 kB     00:00    
+(193/238): perl-Symbol-1.08-483.el9.noarch.rpm   44 kB/s |  13 kB     00:00    
+(194/238): perl-Term-ANSIColor-5.01-461.el9.0.1 181 kB/s |  48 kB     00:00    
+(195/238): readline-8.1-4.el9.x86_64.rpm        226 kB/s | 210 kB     00:00    
+(196/238): libgpg-error-1.42-5.el9.x86_64.rpm   316 kB/s | 211 kB     00:00    
+(197/238): rocky-gpg-keys-9.8-1.1.el9.noarch.rp  45 kB/s |  12 kB     00:00    
+(198/238): rocky-repos-9.8-1.1.el9.noarch.rpm    49 kB/s |  12 kB     00:00    
+(199/238): perl-Term-Cap-1.17-460.el9.0.1.noarc  28 kB/s |  22 kB     00:00    
+(200/238): rocky-release-9.8-1.1.el9.noarch.rpm  39 kB/s |  22 kB     00:00    
+(201/238): rpm-build-libs-4.16.1.3-40.el9.x86_6 333 kB/s |  88 kB     00:00    
+(202/238): perl-TermReadKey-2.38-11.el9.x86_64. 101 kB/s |  36 kB     00:00    
+(203/238): libidn2-2.3.0-7.el9.x86_64.rpm       122 kB/s |  95 kB     00:00    
+(204/238): rpm-libs-4.16.1.3-40.el9.x86_64.rpm  1.0 MB/s | 307 kB     00:00    
+(205/238): rpm-4.16.1.3-40.el9.x86_64.rpm       384 kB/s | 484 kB     00:01    
+(206/238): perl-Text-Tabs+Wrap-2013.0523-460.el  56 kB/s |  23 kB     00:00    
+(207/238): rpm-sign-libs-4.16.1.3-40.el9.x86_64  57 kB/s |  20 kB     00:00    
+(208/238): perl-Text-ParseWords-3.30-460.el9.no  21 kB/s |  16 kB     00:00    
+(209/238): perl-Time-Local-1.300-7.el9.noarch.r 133 kB/s |  33 kB     00:00    
+(210/238): perl-URI-5.09-3.el9.0.1.noarch.rpm   421 kB/s | 124 kB     00:00    
+(211/238): libksba-1.5.1-7.el9.x86_64.rpm       228 kB/s | 152 kB     00:00    
+(212/238): libmount-2.37.4-25.el9.x86_64.rpm    493 kB/s | 133 kB     00:00    
+(213/238): libmodulemd-2.13.0-2.el9.x86_64.rpm  548 kB/s | 231 kB     00:00    
+(214/238): libnghttp2-1.43.0-6.el9_7.1.x86_64.r 267 kB/s |  72 kB     00:00    
+(215/238): perl-base-2.27-483.el9.noarch.rpm     41 kB/s |  15 kB     00:00    
+(216/238): perl-constant-1.33-461.el9.0.1.noarc  57 kB/s |  23 kB     00:00    
+(217/238): perl-if-0.60.800-483.el9.noarch.rpm   40 kB/s |  13 kB     00:00    
+(218/238): perl-interpreter-5.32.1-483.el9.x86_ 231 kB/s |  70 kB     00:00    
+(219/238): gawk-all-langpacks-5.1.0-6.el9.x86_6 284 kB/s | 206 kB     00:00    
+(220/238): sed-4.8-10.el9_8.x86_64.rpm          202 kB/s | 295 kB     00:01    
+(221/238): perl-libnet-3.13-4.el9.noarch.rpm     98 kB/s | 125 kB     00:01    
+(222/238): perl-lib-0.65-483.el9.x86_64.rpm     8.8 kB/s |  14 kB     00:01    
+(223/238): setup-2.13.7-10.el9.noarch.rpm       142 kB/s | 140 kB     00:00    
+(224/238): perl-mro-1.23-483.el9.x86_64.rpm      19 kB/s |  27 kB     00:01    
+(225/238): perl-libs-5.32.1-483.el9.x86_64.rpm  1.3 MB/s | 2.0 MB     00:01    
+(226/238): perl-overload-1.31-483.el9.noarch.rp  93 kB/s |  44 kB     00:00    
+(227/238): perl-overloading-0.02-483.el9.noarch  44 kB/s |  12 kB     00:00    
+(228/238): perl-parent-0.238-460.el9.noarch.rpm  16 kB/s |  14 kB     00:00    
+(229/238): libpsl-0.21.1-5.el9.x86_64.rpm        73 kB/s |  63 kB     00:00    
+(230/238): shadow-utils-4.9-16.el9.x86_64.rpm   1.5 MB/s | 1.1 MB     00:00    
+(231/238): libpwquality-1.4.4-8.el9.x86_64.rpm  358 kB/s | 105 kB     00:00    
+(232/238): perl-subs-1.03-483.el9.noarch.rpm     38 kB/s |  10 kB     00:00    
+(233/238): perl-vars-1.05-483.el9.noarch.rpm     48 kB/s |  12 kB     00:00    
+(234/238): librepo-1.19.0-1.el9.x86_64.rpm      316 kB/s |  89 kB     00:00    
+(235/238): sqlite-libs-3.34.1-10.el9_8.x86_64.r 836 kB/s | 643 kB     00:00    
+(236/238): perl-podlators-4.14-460.el9.0.1.noar 105 kB/s | 117 kB     00:01    
+(237/238): libreport-filesystem-2.15.2-6.el9.ro  17 kB/s |  11 kB     00:00    
+(238/238): libseccomp-2.5.2-2.el9.x86_64.rpm     71 kB/s |  71 kB     00:00    
+[2026-07-24 22:54:19] PASS  Staged 238 RPMs (89M)
+[2026-07-24 22:54:19] STEP  Downloading Rocky signing key from https://dl.rockylinux.org/pub/rocky/9/BaseOS/x86_64/os/RPM-GPG-KEY-Rocky-9
+[2026-07-24 22:54:24] PASS  Rocky signing key fingerprint verified: 21CB256AE16FC54C6E652949702D426D350D275D
+[2026-07-24 22:54:24] INFO  Preparing isolated signature database under staging: /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+error: can't create transaction lock on /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb/.rpm.lock (Permission denied)
+[2026-07-24 22:54:24] FAIL  Unexpected error in phase '3) Full dependency-closure download' at line 30
+[2026-07-24 22:54:24] ERROR Command: rpmdb --initdb --dbpath "$dbdir"
+[2026-07-24 22:54:24] ERROR Exit code: 255
+RepoInfra Mailcow Repository Rebuild v1.2.0
+Run ID: 20260724-224522-6573
+Overall status: FAIL
+PASS: 13
+WARN: 0
+FAIL: 1
+Elapsed: 542 seconds
+Rocky source: https://dl.rockylinux.org/pub/rocky/9
+Target Git version-release: 2.52.0-1.el9
+Rocky key fingerprint: 21CB256AE16FC54C6E652949702D426D350D275D
+Canonical repo: /srv/repo/rpms/mailcow
+Detail log: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/detail.log
+Report: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/report.txt
+Package manifest: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/package-manifest.tsv
+Closure report: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/repoclosure.txt
+Client repo file: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/linuxinfra-mailcow.repo
+Rollback status: not-needed
+[2026-07-24 22:54:24] WARN  Staging retained for diagnosis: /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573
