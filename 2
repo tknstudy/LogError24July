@@ -1,0 +1,35 @@
+semanage fcontext -a -t rpm_var_lib_t \
+  '/var/lib/repoinfra-rpmdb(/.*)?' 2>/dev/null || \
+semanage fcontext -m -t rpm_var_lib_t \
+  '/var/lib/repoinfra-rpmdb(/.*)?'
+
+restorecon -RFv /var/lib/repoinfra-rpmdb
+
+==
+test the wrapper
+
+rm -rf \
+  /var/tmp/repoinfra-mailcow-repo-rebuild/wrapper-test \
+  /var/lib/repoinfra-rpmdb/wrapper-test
+
+TEST_DB=/var/tmp/repoinfra-mailcow-repo-rebuild/wrapper-test/rpmdb
+
+env PATH="/root/repoinfra-fix-bin:$PATH" \
+  rpmdb --initdb --dbpath "$TEST_DB"
+
+echo "Return code: $?"
+
+ls -laZ /var/lib/repoinfra-rpmdb/wrapper-test
+
+====
+clean the test
+
+rm -rf \
+  /var/tmp/repoinfra-mailcow-repo-rebuild/wrapper-test \
+  /var/lib/repoinfra-rpmdb/wrapper-test
+
+  ===
+  cd /home/demo/RepoBuild/repoinfra-mailcow-repo-rebuild-1.2.0
+
+env PATH="/root/repoinfra-fix-bin:$PATH" \
+  bash ./build-and-verify.sh
