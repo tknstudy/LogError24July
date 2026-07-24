@@ -165,3 +165,46 @@ rpmdb --version
 rpm --eval '%{_db_backend}'
 
 
+out1>
+[root@repo ~]# dnf install -y strace
+
+DB=/var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+
+rm -f "$DB/.rpm.lock"
+
+strace -f \
+  -o /root/rpmdb-init.strace \
+  -s 256 \
+  -yy \
+  -e trace=openat,creat,fcntl,flock,access,faccessat2,setuid,setresuid,setgid,setresgid,capset \
+  rpmdb --initdb --dbpath "$DB"
+
+echo "rpmdb return code: $?"
+
+grep -E '\.rpm\.lock|EACCES|EPERM|setuid|setresuid|setgid|setresgid|capset' \
+  /root/rpmdb-init.strace | tail -50
+Last metadata expiration check: 2:07:59 ago on Fri 24 Jul 2026 09:46:39 PM IST.
+Package strace-6.12-1.el9.x86_64 is already installed.
+Dependencies resolved.
+Nothing to do.
+Complete!
+error: can't create transaction lock on /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb/.rpm.lock (Permission denied)
+rpmdb return code: 255
+7480  openat(AT_FDCWD</root>, "/var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb/.rpm.lock", O_RDWR|O_CREAT, 0644) = -1 EACCES (Permission denied)
+7480  openat(AT_FDCWD</root>, "/var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb/.rpm.lock", O_RDONLY) = -1 EACCES (Permission denied)
+[root@repo ~]#
+
+===out2>>
+[root@repo ~]# type -a rpmdb
+readlink -f "$(command -v rpmdb)"
+rpmdb --version
+rpm --eval '%{_db_backend}'
+rpmdb is /bin/rpmdb
+rpmdb is /usr/bin/rpmdb
+/usr/bin/rpmdb
+RPM version 4.16.1.3
+sqlite
+
+
+
+
