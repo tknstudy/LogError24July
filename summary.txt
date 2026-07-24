@@ -64,3 +64,16 @@ ausearch -m AVC -ts recent 2>/dev/null | tail -30
 
 
 
+
+
+
+
+RPM database reference path: /var/lib/rpm
+system_u:object_r:rpm_var_lib_t:s0 /var/lib/rpm  system_u:object_r:rpm_var_lib_t:s0 /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+error: can't create transaction lock on /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb/.rpm.lock (Permission denied)
+Return code: 255
+[root@repo ~]# ausearch -m AVC -ts recent 2>/dev/null | tail -30
+[root@repo ~]#
+
+
+
