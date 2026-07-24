@@ -139,4 +139,29 @@ f: /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
 
 ====bbbbbb
 
+dnf install -y strace
+
+DB=/var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+
+rm -f "$DB/.rpm.lock"
+
+strace -f \
+  -o /root/rpmdb-init.strace \
+  -s 256 \
+  -yy \
+  -e trace=openat,creat,fcntl,flock,access,faccessat2,setuid,setresuid,setgid,setresgid,capset \
+  rpmdb --initdb --dbpath "$DB"
+
+echo "rpmdb return code: $?"
+
+grep -E '\.rpm\.lock|EACCES|EPERM|setuid|setresuid|setgid|setresgid|capset' \
+  /root/rpmdb-init.strace | tail -50
+
+>>>>
+
+type -a rpmdb
+readlink -f "$(command -v rpmdb)"
+rpmdb --version
+rpm --eval '%{_db_backend}'
+
 
