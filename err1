@@ -1,0 +1,19 @@
+DB=/var/lib/repoinfra-rpmdb/20260724-224522-6573
+
+rm -rf /var/lib/repoinfra-rpmdb
+install -d -o root -g root -m 700 "$DB"
+
+semanage fcontext -a -t rpm_var_lib_t \
+  '/var/lib/repoinfra-rpmdb(/.*)?' 2>/dev/null || \
+semanage fcontext -m -t rpm_var_lib_t \
+  '/var/lib/repoinfra-rpmdb(/.*)?'
+
+restorecon -RFv /var/lib/repoinfra-rpmdb
+
+ls -ldZ /var/lib/repoinfra-rpmdb "$DB"
+
+rpmdb --initdb --dbpath "$DB"
+echo "Return code: $?"
+
+ls -laZ "$DB"
+===
