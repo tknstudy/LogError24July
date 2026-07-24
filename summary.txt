@@ -27,3 +27,9 @@ ls -Zd /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
 rpmdb --initdb --dbpath /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
 ls -la /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
 ls -la /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+=======
+
+sudo rm -rf /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+sudo install -d -o root -g root -m 700 /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+sudo install -o root -g root -m 600 /dev/null /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb/.rpm.lock
+sudo rpmdb --initdb --dbpath /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
