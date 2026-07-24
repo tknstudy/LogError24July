@@ -95,6 +95,48 @@ lsattr -d "$DB" "$(dirname "$DB")"
 
 echo "=== parent permissions ==="
 namei -om "$DB"
-=========
+=========aaaaaaaa
+[root@repo ~]# DB=/var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+
+echo "=== ordinary write test ==="
+touch "$DB/write-test"
+echo "touch return code: $?"
+ls -l "$DB/write-test" 2>&1
+
+echo "=== file-lock test ==="
+flock -n "$DB/flock-test" -c 'echo LOCK-OK'
+echo "flock return code: $?"
+
+echo "=== filesystem ==="
+findmnt -T "$DB" -o TARGET,SOURCE,FSTYPE,OPTIONS
+
+echo "=== attributes ==="
+lsattr -d "$DB" "$(dirname "$DB")"
+
+echo "=== parent permissions ==="
+namei -om "$DB"
+=== ordinary write test ===
+touch return code: 0
+-rw-r--r--. 1 root root 0 Jul 24 23:50 /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb/write-test
+=== file-lock test ===
+LOCK-OK
+flock return code: 0
+=== filesystem ===
+TARGET SOURCE              FSTYPE OPTIONS
+/      /dev/mapper/rl-root xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+=== attributes ===
+---------------------- /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+---------------------- /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573
+=== parent permissions ===
+f: /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+ dr-xr-xr-x root root /
+ drwxr-xr-x root root var
+ drwxrwxrwt root root tmp
+ drwxr-xr-x root root repoinfra-mailcow-repo-rebuild
+ drwxr-xr-x root root 20260724-224522-6573
+ drwx------ root root rpmdb
+[root@repo ~]#
+
+====bbbbbb
 
 
