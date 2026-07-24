@@ -1,0 +1,45 @@
+[demo@repo ~]$ sudo bash
+[sudo] password for demo:
+[root@repo demo]# LATEST="$(find /var/log/repoinfra/mailcow-repo-rebuild \
+  -mindepth 1 -maxdepth 1 -type d \
+  -printf '%T@ %p\n' 2>/dev/null |
+  sort -nr | head -1 | cut -d' ' -f2-)"
+
+echo "Latest run: $LATEST"
+tail -n 40 "$LATEST/detail.log"
+Latest run: /var/log/repoinfra/mailcow-repo-rebuild/20260725-001658-7691
+
+============================================================
+ RepoInfra Mailcow Repository Rebuild v1.2.0
+ Purpose : repair and build a complete Mailcow prerequisite RPM repo
+ Method  : exact Git alignment + isolated Rocky sources + full closure
+ Source  : Rocky release selection '9'
+ Run ID  : 20260725-001658-7691
+ Log     : /var/log/repoinfra/mailcow-repo-rebuild/20260725-001658-7691/detail.log
+============================================================
+
+========== 1) Platform, lock, disk, and source preflight ==========
+[2026-07-25 00:16:58] PASS  Supported builder detected: rocky 9.8 (x86_64)
+[2026-07-25 00:16:58] INFO  SELinux mode: Enforcing
+[2026-07-25 00:16:58] INFO  staging filesystem free space: 58794 MiB (minimum 2048 MiB)
+[2026-07-25 00:16:58] PASS  staging filesystem has sufficient free space
+[2026-07-25 00:16:58] INFO  repository filesystem free space: 58794 MiB (minimum 2048 MiB)
+[2026-07-25 00:16:58] PASS  repository filesystem has sufficient free space
+[2026-07-25 00:16:58] STEP  Testing isolated Rocky BaseOS, AppStream, and CRB source: https://dl.rockylinux.org/pub/rocky/9
+[root@repo demo]# ^[[200~  ps -eo pid,ppid,etime,stat,%cpu,%mem,cmd |
+> grep -E '[b]uild-and-verify|[r]un.sh|[d]nf|[c]url|[r]epoquery'~
+bash: $'\E[200~': command not found
+[root@repo demo]# ps -eo pid,ppid,etime,stat,%cpu,%mem,cmd |
+grep -E '[b]uild-and-verify|[r]un.sh|[d]nf|[c]url|[r]epoquery'
+   7568    7357       09:22 S+    0.0  0.0 bash ./build-and-verify.sh
+   7738    7691       09:22 S+    0.6  0.4 /usr/bin/python3.9 /bin/dnf --setopt=reposdir=/var/log/repoinfra/mailcow-repo-rebuild/20260725-001658-7691/source-repos --setopt=cachedir=/var/log/repoinfra/mailcow-repo-rebuild/20260725-001658-7691/dnf-cache --setopt=persistdir=/var/log/repoinfra/mailcow-repo-rebuild/20260725-001658-7691/dnf-persist --setopt=metadata_expire=0 --setopt=install_weak_deps=False --releasever=9 --disablerepo=* --enablerepo=repoinfra-rocky-* -q makecache --refresh
+[root@repo demo]#  curl -4 -L \
+  --connect-timeout 10 \
+  --max-time 30 \
+  -o /dev/null \
+  -w 'HTTP=%{http_code} connect=%{time_connect}s total=%{time_total}s speed=%{speed_download}\n' \
+  https://dl.rockylinux.org/pub/rocky/9/BaseOS/x86_64/os/repodata/repomd.xml
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  4364  100  4364    0     0   1138      0  0:00:03  0:00:03 --:--:--  1137
+HTTP=200 connect=3.220847s total=3.834474s speed=1138
