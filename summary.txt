@@ -22,3 +22,8 @@ sudo install -d -o root -g root -m 700 /var/tmp/repoinfra-mailcow-repo-rebuild/2
 ===
 
 sudo ls -ld /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+
+ls -Zd /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+rpmdb --initdb --dbpath /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+ls -la /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+ls -la /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
