@@ -74,6 +74,27 @@ error: can't create transaction lock on /var/tmp/repoinfra-mailcow-repo-rebuild/
 Return code: 255
 [root@repo ~]# ausearch -m AVC -ts recent 2>/dev/null | tail -30
 [root@repo ~]#
+=========
 
+DB=/var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+
+echo "=== ordinary write test ==="
+touch "$DB/write-test"
+echo "touch return code: $?"
+ls -l "$DB/write-test" 2>&1
+
+echo "=== file-lock test ==="
+flock -n "$DB/flock-test" -c 'echo LOCK-OK'
+echo "flock return code: $?"
+
+echo "=== filesystem ==="
+findmnt -T "$DB" -o TARGET,SOURCE,FSTYPE,OPTIONS
+
+echo "=== attributes ==="
+lsattr -d "$DB" "$(dirname "$DB")"
+
+echo "=== parent permissions ==="
+namei -om "$DB"
+=========
 
 
