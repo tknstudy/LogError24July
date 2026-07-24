@@ -15,3 +15,10 @@ Package manifest: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/p
 Closure report: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/repoclosure.txt
 Client repo file: /var/log/repoinfra/mailcow-repo-rebuild/20260724-224522-6573/linuxinfra-mailcow.repo
 Rollback status: not-needed
+
+
+======sudo rm -rf /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+sudo install -d -o root -g root -m 700 /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+===
+
+sudo ls -ld /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
