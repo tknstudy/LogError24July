@@ -40,3 +40,27 @@ getfacl /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
 lsattr -d /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
 stat -f -c '%T' /var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
 
+============
+
+DB=/var/tmp/repoinfra-mailcow-repo-rebuild/20260724-224522-6573/rpmdb
+REF="$(readlink -f "$(rpm --eval '%{_dbpath}')")"
+
+echo "RPM database reference path: $REF"
+
+rm -f "$DB/.rpm.lock"
+
+chcon -R --reference="$REF" "$DB"
+
+ls -Zd "$REF" "$DB"
+
+rpmdb --initdb --dbpath "$DB"
+
+echo "Return code: $?"
+
+>>>>>
+object_r:rpm_var_lib_t:s0
+ausearch -m AVC -ts recent 2>/dev/null | tail -30
+
+
+
+
