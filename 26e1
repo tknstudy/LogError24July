@@ -1,0 +1,59 @@
+========== 4) Signature, package, and version validation ==========
+[2026-07-26 09:51:46] PASS  Every staged RPM passed signature verification
+[2026-07-26 09:51:46] PASS  Staged RPM architectures are restricted to x86_64 and noarch
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: git
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: openssl
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: curl
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: gawk
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: coreutils
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: grep
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: jq
+[2026-07-26 09:51:46] PASS  Mailcow prerequisite staged: ca-certificates
+[2026-07-26 09:51:46] PASS  Exact Git, git-core, git-core-doc, and perl-Git versions are coherent
+[2026-07-26 09:51:46] PASS  SHA-256 checksums generated for every staged RPM
+[2026-07-26 09:51:46] PASS  4) Signature, package, and version validation completed in 10 seconds
+
+========== 5) Pre-publication dependency closure test ==========
+[2026-07-26 09:51:46] STEP  Building temporary metadata and testing the staged repository in isolation
+Command line error: argument --repo/--repoid: not allowed with argument --disablerepo
+usage: dnf [-c CONFIG_FILE] [-q] [-v] [--version] [--installroot PATH]
+           [--nodocs] [--noplugins] [--enableplugin PLUGIN]
+           [--disableplugin PLUGIN] [--releasever RELEASEVER]
+           [--releasever-major RELEASEVER_MAJOR]
+           [--releasever-minor RELEASEVER_MINOR] [--setopt SETOPTS]
+           [--skip-broken] [-h] [--allowerasing] [-b | --nobest] [-C]
+           [-R MINUTES] [-d DEBUG_LEVEL] [--debugsolver] [--showduplicates]
+           [-e ERRORLEVEL] [--obsoletes] [--rpmverbosity DEBUG_LEVEL_NAME]
+           [-y] [--assumeno] [--enablerepo REPO]
+           [--disablerepo REPO | --repo REPO] [--enable | --disable]
+           [-x PACKAGE] [--disableexcludes {all, main, REPOID}]
+           [--repofrompath REPO,PATH] [--noautoremove] [--nogpgcheck]
+           [--color COLOR] [--refresh] [-4] [-6] [--destdir DESTDIR]
+           [--downloadonly] [--transient] [--comment COMMENT] [--bugfix]
+           [--enhancement] [--newpackage] [--security] [--advisory ADVISORY]
+           [--bz BUGZILLA] [--cve CVES]
+           [--sec-severity {Critical,Important,Moderate,Low}]
+           [--forcearch ARCH]
+[2026-07-26 09:51:47] FAIL  Staged repository has unresolved dependencies; nothing has been published
+[2026-07-26 09:51:47] ERROR Phase '5) Pre-publication dependency closure test' aborted after a recorded validation failure at line 1268
+[2026-07-26 09:51:47] ERROR Command: return "$rc"
+[2026-07-26 09:51:47] ERROR Exit code: 1
+RepoInfra Mailcow Repository Rebuild v1.2.0
+Run ID: 20260726-092303-2801
+Overall status: FAIL
+PASS: 28
+WARN: 0
+FAIL: 1
+Elapsed: 1724 seconds
+Rocky source: https://dl.rockylinux.org/pub/rocky/9
+Target Git version-release: 2.52.0-1.el9
+Rocky key fingerprint: 21CB256AE16FC54C6E652949702D426D350D275D
+Canonical repo: /srv/repo/rpms/mailcow
+Detail log: /var/log/repoinfra/mailcow-repo-rebuild/20260726-092303-2801/detail.log
+Report: /var/log/repoinfra/mailcow-repo-rebuild/20260726-092303-2801/report.txt
+Package manifest: /var/log/repoinfra/mailcow-repo-rebuild/20260726-092303-2801/package-manifest.tsv
+Closure report: /var/log/repoinfra/mailcow-repo-rebuild/20260726-092303-2801/repoclosure.txt
+Client repo file: /var/log/repoinfra/mailcow-repo-rebuild/20260726-092303-2801/linuxinfra-mailcow.repo
+Rollback status: not-needed
+[2026-07-26 09:51:47] WARN  Staging retained for diagnosis: /var/tmp/repoinfra-mailcow-repo-rebuild/20260726-092303-2801
+more: cannot open log: No such file or directory
